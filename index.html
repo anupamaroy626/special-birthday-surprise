@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#f5dce5">
+
+    <title>A Special Gift For My Special Silly ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <audio
+        id="background-music"
+        src="audio/birthday-song.mp3"
+        preload="auto"
+        loop>
+    </audio>
+
+    <main class="website">
+
+        <!-- PAGE 1: HOME -->
+        <section class="screen active" id="home" aria-label="Home page">
+
+            <div class="artwork">
+                <img
+                    class="scene-media"
+                    src="gifs/01-home.gif"
+                    alt="Please accept the gift"
+                >
+
+                <!-- YES BUTTON -->
+                <button
+                    class="hotspot home-yes"
+                    aria-label="Yes, accept the gift"
+                    onclick="openPage('choose')">
+                </button>
+
+                <!-- NO BUTTON -->
+                <button
+                    class="hotspot home-no"
+                    aria-label="No"
+                    onclick="openPage('no')">
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 2: CRYING PENGUIN -->
+        <section class="screen" id="no" aria-label="Crying penguin page">
+
+            <div class="artwork">
+                <img
+                    class="scene-media"
+                    src="gifs/02-crying-penguin.gif"
+                    alt="Crying penguin"
+                >
+
+                <button
+                    class="hotspot try-again"
+                    aria-label="Try again"
+                    onclick="openPage('home')">
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 3: CHOOSE A PENGUIN -->
+        <section class="screen" id="choose" aria-label="Choose a penguin">
+
+            <div class="artwork">
+                <video
+    class="scene-media scene-video"
+    muted
+    playsinline
+    preload="auto"
+    data-playback="once">
+
+    <source
+        src="videos/03-choose-penguin.mp4"
+        type="video/mp4"
+    >
+</video>
+
+<button class="hotspot penguin-one"
+    data-click-at="1"
+    disabled
+    onclick="choosePenguin(1)">
+</button>
+
+<button class="hotspot penguin-two"
+    data-click-at="1"
+    disabled
+    onclick="choosePenguin(2)">
+</button>
+
+<button class="hotspot penguin-three"
+    data-click-at="1"
+    disabled
+    onclick="choosePenguin(3)">
+</button>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 6: PENGUIN 1 - BIRTHDAY -->
+        <section class="screen" id="birthday" aria-label="Birthday surprise">
+
+            <div class="artwork">
+                <img
+    class="scene-media"
+    src="images/06-birthday.png"
+    alt="Happy Birthday"
+>
+
+<button class="hotspot click-right"
+    onclick="openPage('birthday-letter')">
+</button>
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 7: BIRTHDAY LETTER -->
+        <section class="screen" id="birthday-letter" aria-label="Birthday letter">
+
+            <div class="artwork">
+                <video
+    class="scene-media scene-video"
+    muted
+    playsinline
+    preload="auto"
+    data-playback="once"
+    data-hold-at="4.85">
+
+    <source
+        src="videos/07-birthday-letter.mp4"
+        type="video/mp4"
+    >
+</video>
+
+<button class="hotspot click-bottom-right"
+    data-click-at="1"
+    disabled
+    onclick="returnToPenguins()">
+</button>
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 8: PENGUIN 2 - FIRST COLLAGE -->
+        <section class="screen" id="memory-one" aria-label="First memory collage">
+
+            <div class="artwork">
+                <video
+    class="scene-media scene-video"
+    muted
+    playsinline
+    preload="auto"
+    data-playback="once">
+
+    <source
+        src="videos/08-memory-collage.mp4"
+        type="video/mp4"
+    >
+</video>
+
+<button class="hotspot click-bottom-right"
+    data-click-at="1"
+    disabled
+    onclick="openPage('memory-two')">
+</button>
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 9: PENGUIN 2 - SECOND COLLAGE -->
+        <section class="screen" id="memory-two" aria-label="Second romantic collage">
+
+            <div class="artwork">
+                <video
+    class="scene-media scene-video"
+    muted
+    playsinline
+    preload="auto"
+    data-playback="once">
+
+    <source
+        src="videos/09-romantic-collage.mp4"
+        type="video/mp4"
+    >
+</video>
+
+<button class="hotspot click-bottom-right"
+    data-click-at="1"
+    disabled
+    onclick="returnToPenguins()">
+</button>
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 10: PENGUIN 3 - VIRTUAL HUG -->
+        <section class="screen" id="virtual-hug" aria-label="Virtual hug">
+
+            <div class="artwork">
+                <video
+    class="scene-media scene-video"
+    muted
+    playsinline
+    preload="auto"
+    data-playback="once">
+
+    <source
+        src="videos/10-virtual-hug.mp4"
+        type="video/mp4"
+    >
+</video>
+
+<button class="hotspot click-bottom-right"
+    data-click-at="1"
+    disabled
+    onclick="openPage('final')">
+</button>
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 11: FINAL LOVE SCREEN -->
+        <section class="screen" id="final" aria-label="Final love message">
+
+            <div class="artwork">
+                <video
+    class="scene-media scene-video"
+    muted
+    playsinline
+    preload="auto"
+    data-playback="once">
+
+    <source
+        src="videos/11-final-love.mp4"
+        type="video/mp4"
+    >
+</video>
+
+<button class="restart-button"
+    onclick="restartWebsite()">
+    START AGAIN
+</button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
